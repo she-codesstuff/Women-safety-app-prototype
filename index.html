@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheAlert | Women Watch</title>
+<style>
+/* --------------------- GLOBAL --------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #D1C0EC; /* Lilac Mist */
+  color: #1B0E20; /* Deep Eggplant */
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* --------------------- HEADER --------------------- */
+header {
+  background-color: #44334A; /* Plum Gray */
+  color: #D1C0EC;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 25px;
+  box-shadow: 0 2px 10px rgba(27, 14, 32, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #D1C0EC;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+}
+nav li {
+  margin-left: 20px;
+}
+nav a {
+  color: #D1C0EC;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+nav a:hover {
+  opacity: 0.8;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* space between logo and text */
+}
+
+.logo {
+  width: 40px; /* adjust size as needed */
+  height: 40px;
+  object-fit: contain;
+}
+
+/* --------------------- HERO --------------------- */
+.hero {
+  text-align: center;
+  padding: 70px 25px;
+  background-color: #C4ADDD; /* Light Orchid */
+}
+.hero h2 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #1B0E20;
+  margin-bottom: 15px;
+}
+.hero p {
+  font-size: 18px;
+  color: #44334A;
+  margin-bottom: 35px;
+}
+
+/* WW LOGO BUTTON */
+.ww-btn {
+  background: linear-gradient(145deg, #8D77A8, #44334A);
+  color: #D1C0EC;
+  font-size: 34px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50%;
+  width: 130px;
+  height: 130px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(68, 51, 74, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ww-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(68, 51, 74, 0.4);
+}
+
+/* --------------------- ALERT OVERLAY --------------------- */
+.alert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(27, 14, 32, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #D1C0EC;
+  font-size: 22px;
+  text-align: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.alert-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --------------------- SECTIONS --------------------- */
+section {
+  text-align: center;
+  padding: 60px 20px;
+}
+section h3 {
+  font-size: 26px;
+  color: #44334A;
+  margin-bottom: 25px;
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+.card {
+  background-color: #D1C0EC;
+  border-radius: 14px;
+  padding: 25px;
+  min-width: 230px;
+  box-shadow: 0 4px 15px rgba(27, 14, 32, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(68, 51, 74, 0.25);
+}
+.card-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-weight: 600;
+  color: #1B0E20;
+  margin-bottom: 8px;
+}
+.cat-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+  transition: transform 0.4s ease;
+}
+.card:hover .cat-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.cat-name {
+  font-weight: 600;
+  color: #1B0E20; /* Deep Eggplant */
+  margin-top: 10px;
+}
+
+.cat-mood {
+  color: #44334A; /* Plum Gray */
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #1B0E20;
+  font-size: 14px;
+}
+
+/* --------------------- RESPONSIVE --------------------- */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* --------------------- FOOTER --------------------- */
+footer {
+  background-color: #44334A;
+  color: #D1C0EC;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* --------------------- RESPONSIVE --------------------- */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav li {
+    margin-top: 10px;
+  }
+  .ww-btn {
+    width: 110px;
+    height: 110px;
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-title">
+    <img src="logo.png" alt="SheAlert Logo" class="logo">
+    <h1>SheAlert</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#millie">millie</a></li>
+      <li><a href="#tracking">Live Tracking</a></li>
+      <li><a href="#circles">Safe Circles</a></li>
+      <li><a href="#routes">Smart Routes</a></li>
+      <li><a href="#insights">User Id</a></li>
+      <li><a href="#about us">About Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h2>Empower</h2>
+  <p>Stay connected, stay aware, and travel with confidence — SheAlert is always by your side.</p>
+
+  <button class="ww-btn">WW</button>
+  <p>Tap Thrice to start live recording and alert the police</p>
+</section>
+<!-- mood ui -->
+<section id="mood-ui">
+  <h3>Meet Your Mood Companion Millie</h3>
+  <div class="cards">
+    <div class="card cat-card">
+      <div class="cat-icon">
+        <img src="happy.png" alt="millie the cat" style="width:80px;height:80px;">
+      </div>
+   
+      <div class="cat-mood">Calm</div>
+      <p>“Take a deep breath, Milli’s here.”</p>
+    </div>
+    <div class="card cat-card" style="background: rgba(209,192,236,0.3);">
+      <div class="cat-icon">
+        <img src="neutral.png" alt="millie the cat" style="width:80px;height:80px;">
+      </div>
+     
+      <div class="cat-mood">Neutral Mode</div>
+      <p>“You’re doing great. One paw at a time.”</p>
+    </div>
+    <div class="card cat-card" style="background: rgba(203,166,247,0.3);">
+      <div class="cat-icon"><img src="alert.png" alt="millie the cat" style="width:80px;height:80px;"></div>
+
+      <div class="cat-mood">Alert mode</div>
+      <p>“You’ve got this. Keep moving forward.”</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TRACKING -->
+<section id="tracking">
+  <h3>Live Tracking & Alerts</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Real-Time Location</div>
+      <p>Track your route and share with trusted contacts instantly.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Instant Alerts</div>
+      <p>Auto-trigger alerts when unsafe conditions are detected.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SAFE CIRCLES -->
+<section id="circles">
+  <h3>Your Safe Circles</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Family</div>
+      <p>Stay connected with your closest circle for reassurance.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Friends</div>
+      <p>Let your trusted contacts follow your location anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE -->
+<section id="routes">
+  <h3>Smart Route Suggestions</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Safe Pathways</div>
+      <p>Automatically avoid low-lit or unsafe zones.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Emergency Navigation</div>
+      <p>One-tap reroute to nearest safe zone or help center.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <h3> Safety Insights</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Safety Ratings</div>
+      <p>View area-wise safety ratings updated in real time.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"></div>
+      <div class="card-title">Preventive Tips</div>
+      <p>Learn proactive measures to avoid risky situations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 SheAlert | Empowering Women to Travel Freely and Safely
+</footer>
+
+<!-- ALERT OVERLAY -->
+<div class="alert-overlay" id="alertOverlay">
+  🚨 Distress Signal Sent!<br>
+  Authorities and nearby users have been notified.
+</div>
+
+<!-- --------------------- JS --------------------- -->
+ <script>
+// Robust WW button handler: supports double-press (simple alert), triple-press (live escalation),
+// long-press (alternative quick escalation), keyboard activation, touch/pointer, and accessibility.
+(() => {
+  const wwButton = document.querySelector('.ww-btn');
+  const alertOverlay = document.getElementById('alertOverlay');
+  if (!wwButton || !alertOverlay) {
+    console.warn('Missing .ww-btn or #alertOverlay in DOM - WW button script not attached.');
+    return;
+  }
+
+  // Config
+  const TRIPLE_PRESS_INTERVAL = 1500; // ms window for counting presses
+  const LONG_PRESS_MS = 1200; // ms to consider a long-press
+
+  // State
+  let pressTimestamps = []; // recent press times (ms)
+  let longPressTimer = null;
+  let waitingSimpleAlertTimer = null; // when two presses happen, wait for possible 3rd
+
+  // Save initial UI so we can restore it
+  const computed = getComputedStyle(wwButton);
+  const ORIGINAL_BACKGROUND = wwButton.style.background || computed.background || computed.backgroundColor;
+  const ORIGINAL_INNER = wwButton.innerHTML;
+
+  // Accessibility
+  wwButton.setAttribute('role', 'button');
+  wwButton.setAttribute('tabindex', '0');
+  wwButton.setAttribute('aria-pressed', 'false');
+  alertOverlay.setAttribute('role', 'status');
+  alertOverlay.setAttribute('aria-live', 'polite');
+
+  function sendDistressSignal(level = 'alert') {
+    // Lightweight backend stub. Replace endpoint with your real API.
+    fetch('/api/distress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ level, timestamp: Date.now() })
+    }).then(res => {
+      if (!res.ok) throw new Error('Network response was not ok');
+      console.log('Distress signal sent:', level);
+    }).catch(err => {
+      console.warn('Distress signal failed (this is a stub):', err.message);
+    });
+  }
+
+  function resetButtonUI() {
+    alertOverlay.classList.remove('show');
+    wwButton.style.background = ORIGINAL_BACKGROUND;
+    wwButton.innerHTML = ORIGINAL_INNER;
+    wwButton.setAttribute('aria-pressed', 'false');
+  }
+
+  function showOverlay(html) {
+    alertOverlay.innerHTML = html;
+    alertOverlay.classList.add('show');
+  }
+
+  function triggerSimpleAlert() {
+    // Two presses => visible alert (non-streaming)
+    wwButton.style.background = '#F2C94C'; // warning/yellow
+    wwButton.innerHTML = '⚠️';
+    wwButton.setAttribute('aria-pressed', 'true');
+
+    showOverlay('<strong>Alert Sent</strong><br>Trusted contacts notified.');
+    console.log('Double-press detected — simple alert');
+    sendDistressSignal('alert');
+
+    setTimeout(resetButtonUI, 4000);
+  }
+
+  function triggerLiveStreamAlert() {
+    // Critical escalation: triple press or long-press
+    wwButton.style.background = '#B66A6A'; // critical red-like
+    wwButton.innerHTML = '🚨';
+    wwButton.setAttribute('aria-pressed', 'true');
+
+    showOverlay('<span style="font-size:1.05em">🔴 <strong>LIVE STREAMING TO POLICE &amp; CONTACTS</strong></span><br>Your safety feed is active. Help is on the way.');
+    console.log('Triple-press/long-press detected — critical alert');
+    sendDistressSignal('critical');
+
+    // In production, initiate WebRTC / native streaming here.
+
+    // Keep visible longer for critical alerts
+    setTimeout(resetButtonUI, 6000);
+  }
+
+  function recordPress() {
+    const now = Date.now();
+    pressTimestamps.push(now);
+    // Keep only recent timestamps within interval
+    pressTimestamps = pressTimestamps.filter(t => now - t <= TRIPLE_PRESS_INTERVAL);
+
+    // Cancel any pending simple-alert check if we see a new press
+    if (waitingSimpleAlertTimer) {
+      clearTimeout(waitingSimpleAlertTimer);
+      waitingSimpleAlertTimer = null;
+    }
+
+    if (pressTimestamps.length >= 3) {
+      // Triple press -> critical
+      pressTimestamps = [];
+      triggerLiveStreamAlert();
+      return;
+    }
+
+    if (pressTimestamps.length === 2) {
+      // Wait for the rest of the interval in case a 3rd press happens.
+      waitingSimpleAlertTimer = setTimeout(() => {
+        // If still 2 (no 3rd), trigger simple alert
+        const then = Date.now();
+        pressTimestamps = pressTimestamps.filter(t => then - t <= TRIPLE_PRESS_INTERVAL);
+        if (pressTimestamps.length === 2) {
+          pressTimestamps = [];
+          triggerSimpleAlert();
+        }
+      }, TRIPLE_PRESS_INTERVAL);
+    }
+  }
+
+  // Pointer (mouse/touch) interactions
+  wwButton.addEventListener('click', (e) => {
+    // click is simpler to count taps; pointer handlers are used for long-press
+    recordPress();
+  });
+
+  // Long-press detection using pointer events (works for mouse and touch)
+  wwButton.addEventListener('pointerdown', (e) => {
+    // Start long-press timer
+    if (longPressTimer) clearTimeout(longPressTimer);
+    longPressTimer = setTimeout(() => {
+      // treat a long-press as immediate critical
+      pressTimestamps = [];
+      triggerLiveStreamAlert();
+    }, LONG_PRESS_MS);
+  });
+  wwButton.addEventListener('pointerup', () => { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } });
+  wwButton.addEventListener('pointercancel', () => { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } });
+
+  // Keyboard support (Enter / Space)
+  wwButton.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      recordPress();
+    }
+  });
+
+  // Optional: expose event to listen for alerts
+  window.SheAlert = window.SheAlert || {};
+  window.SheAlert.triggerLiveStreamAlert = triggerLiveStreamAlert;
+  window.SheAlert.triggerSimpleAlert = triggerSimpleAlert;
+
+})();
+</script>
